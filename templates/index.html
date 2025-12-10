@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padel App - Tu Asistente de Pádel</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Decoraciones de fondo -->
+    <div class="bg-decoration ball-1"></div>
+    <div class="bg-decoration ball-2"></div>
+    <div class="bg-decoration racket-1"></div>
+    <div class="bg-decoration racket-2"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎾 Padel App</h1>
+            <p class="subtitle">Tu asistente inteligente para organizar partidas de pádel</p>
+        </header>
+
+        <!-- Chatbot fijo arriba -->
+        <section class="chatbot-fixed" id="chatbotFixed" style="display: none;">
+            <div class="chatbot-header">
+                <h3>🤖 Asistente Virtual</h3>
+                <button onclick="toggleChatbot()" class="btn-minimize">−</button>
+            </div>
+            <div class="chatbot-content" id="chatbotContent">
+                <div id="chatMessages" class="chat-messages-fixed">
+                    <div class="message bot-message">
+                        <strong>Asistente:</strong>
+                        <p>¡Hola! Soy tu asistente virtual de pádel. ¿En qué puedo ayudarte?</p>
+                    </div>
+                </div>
+                <form id="chatForm" onsubmit="enviarMensaje(event)" class="chat-input-fixed">
+                    <input 
+                        type="text" 
+                        id="chatInput" 
+                        placeholder="Pregúntame sobre partidas..." 
+                        required
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="btn btn-primary">📤</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Sección de identificación -->
+        <section class="auth-section" id="authSection">
+            <div class="card">
+                <h2>🔐 Identificación</h2>
+                <p>Identifícate para gestionar tus partidas</p>
+                
+                <div class="auth-options">
+                    <div class="auth-option">
+                        <h3>Buscar por últimos 4 dígitos</h3>
+                        <input type="text" id="digitosInput" placeholder="Ej: 1234" maxlength="4">
+                        <button onclick="buscarUsuario()" class="btn btn-primary">Buscar</button>
+                    </div>
+                    
+                    <div class="divider">O</div>
+                    
+                    <div class="auth-option">
+                        <h3>Seleccionar de la lista</h3>
+                        <select id="usuarioSelect" onchange="seleccionarUsuario()">
+                            <option value="">Cargando usuarios...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="usuarioInfo" class="usuario-info" style="display: none;">
+                    <p>✅ Bienvenido <strong id="nombreUsuario"></strong></p>
+                    <p class="telefono-small">Teléfono: <strong id="telefonoUsuario"></strong></p>
+                    <button onclick="cerrarSesion()" class="btn btn-secondary">Cambiar Usuario</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal para pedir nombre -->
+        <div id="modalNombre" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h2>👋 ¡Bienvenido!</h2>
+                <p>Es tu primera vez aquí. ¿Cómo te llamas?</p>
+                <form id="formNombre" onsubmit="guardarNombre(event)">
+                    <input 
+                        type="text" 
+                        id="inputNombre" 
+                        placeholder="Nombre y Apellido" 
+                        required
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="btn btn-primary btn-block">Guardar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Aplicación principal -->
+        <div id="mainApp" style="display: none;">
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="cambiarTab('partidas')">📅 Partidas</button>
+                <button class="tab" onclick="cambiarTab('crear')">➕ Crear Partida</button>
+            </div>
+
+            <!-- Tab: Partidas -->
+            <div id="tabPartidas" class="tab-content active">
+                <div class="card">
+                    <h2>🎾 Partidas Disponibles</h2>
+                    
+                    <div class="filter-buttons">
+                        <button class="btn btn-primary" onclick="cargarPartidas(true)">Futuras</button>
+                        <button class="btn btn-secondary" onclick="cargarPartidas(false)">Pasadas</button>
+                    </div>
+
+                    <div id="partidasContainer" class="partidas-container">
+                        <p class="loading">Cargando partidas...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Crear Partida -->
+            <div id="tabCrear" class="tab-content">
+                <div class="card">
+                    <h2>➕ Crear Nueva Partida</h2>
+                    
+                    <form id="crearPartidaForm" onsubmit="crearPartida(event)">
+                        <div class="form-group">
+                            <label>📍 Lugar</label>
+                            <select id="lugarSelect" required>
+                                <option value="">Selecciona un lugar</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>📅 Fecha</label>
+                            <input type="date" id="fechaInput" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>🕐 Hora</label>
+                            <input type="time" id="horaInput" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Crear Partida</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

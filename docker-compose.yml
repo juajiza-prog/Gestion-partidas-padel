@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  padel-app:
+    build: .
+    container_name: padel_app_v2
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - padel_db:/app
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - DATABASE_URL=sqlite:///./padel.db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  padel_db:
